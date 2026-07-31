@@ -263,11 +263,25 @@ class MaterialEngine:
 
     def rename_skin_shaders(self, prefix):
         obj = self.get_object()
-        for material in material_ops.get_object_materials(obj):
+        for i, material in enumerate(obj.data.materials):
+            if not material:
+                continue
+
+            # Se um prefixo foi passado, aplica
             if prefix != "":
-                material.name = prefix + "_" + material.name
+                material.name = f"{prefix}_{material.name}"
             else:
-                material.name = material.name+str(time.time())
+                # Remove o sufixo de timestamp legado
+                # Limpa extensões numéricas como .001 se existirem no nome base
+                clean_name = material.name.split('.')[0]
+                
+                # Se o material base limpo já existe na cena, REUTILIZA o bloco de dados
+                if clean_name in bpy.data.materials:
+                    shared_material = bpy.data.materials[clean_name]
+                    obj.data.materials[i] = shared_material
+                    logger.info("Material reusado com sucesso (Instanced VRAM): %s", clean_name)
+                else:
+                    material.name = clean_name
 
     def get_object(self):
         return file_ops.get_object_by_name(self.obj_name)
