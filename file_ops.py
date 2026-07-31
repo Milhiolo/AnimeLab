@@ -59,7 +59,7 @@ def get_root_directories():
     if root_directories != None:
         return root_directories
     rd = []
-    fd = [".git", ".github", "__pycache__", "mb-lab_updater"]
+    fd = [".git", ".github", "__pycache__", "anime-lab_updater"]
     addon_directory = os.path.dirname(os.path.realpath(__file__))
     for root, dirs, files in os.walk(addon_directory):
         if root == addon_directory:
@@ -260,11 +260,33 @@ def import_object_from_lib(lib_filepath, name, final_name=None, stop_import=True
 
         append_object_from_library(lib_filepath, [name])
         obj = get_object_by_name(name)
+        
         if obj:
             logger.info("Object '%s' imported", name)
             if final_name:
                 obj.name = final_name
                 logger.info("Object '%s' renamed as '%s'", name, final_name)
+            
+            # --- ANIME-LAB MVP: OTIMIZAÇÃO DE MEMÓRIA (INSTÂNCIAS DE MATERIAL) ---
+            # Verifica todos os slots de material anexados a esta malha recém-importada
+            for slot in obj.material_slots:
+                if slot.material:
+                    mat_name = slot.material.name
+                    # Verifica se o Blender criou uma cópia com sufixo (ex: "AnimeSkin.001")
+                    if "." in mat_name:
+                        base_name, suffix = mat_name.rsplit('.', 1)
+                        # Se for um sufixo numérico de 3 dígitos padrão do Blender
+                        if suffix.isdigit() and len(suffix) == 3:
+                            # Verifica se o material mestre já existe na memória da cena
+                            if base_name in bpy.data.materials:
+                                duplicate_mat = slot.material
+                                # Reconecta a malha ao Material Mestre original
+                                slot.material = bpy.data.materials[base_name]
+                                # Expurga a duplicata pesada da memória e VRAM do Blender
+                                bpy.data.materials.remove(duplicate_mat)
+                                logger.info("Memória salva! Material redirecionado para o Mestre: %s", base_name)
+            # ---------------------------------------------------------------------
+            
             return obj
 
         logger.warning("Object %s not found in library %s", name, simple_path(lib_filepath))

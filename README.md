@@ -22,7 +22,7 @@ This fork is an attempt to keep this addon going forward as the original author 
 
 ## Added
 
-- MB-Dev Character Development Framework introduced
+- Anime-Dev Character Development Framework introduced
 - Hair Engine now adds hair shaders to Cycles and EEVEE
 
 ## Changed
@@ -56,7 +56,7 @@ This fork is an attempt to keep this addon going forward as the original author 
 
 ## Known Issues
 
-- MB-Dev tools may contain bugs that are unknown at this time
+- Anime-Dev tools may contain bugs that are unknown at this time
 
 ## ManuelBastioniLAB 1.6.1a
 

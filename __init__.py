@@ -100,7 +100,7 @@ gui_active_panel_middle = None
 gui_active_panel_display = None
 gui_active_panel_fin = None
 
-# GUI panels for MB-Dev
+# GUI panels for Anime-Dev
 gui_active_panel_first = None
 gui_active_panel_second = None
 gui_active_panel_third = None
@@ -755,7 +755,7 @@ bpy.types.Scene.animelab_mix_characters = bpy.props.BoolProperty(
 bpy.types.Scene.animelab_template_name = bpy.props.EnumProperty(
     items=animelab_humanoid.template_types,
     name="Select",
-    default="human_female_base")
+    default="anime_female_base")
 
 def mbcrea_root_directories_update(self, context):
     global animelab_humanoid
@@ -2597,7 +2597,7 @@ class VIEW3D_PT_tools_MBLAB(bpy.types.Panel):
         icon_collapse = "DISCLOSURE_TRI_DOWN"
 
         box_info = self.layout.box()
-        box_info.label(text="https://www.mblab.dev")
+        box_info.label(text="https://github.com/Milhiolo/AnimeLab")
 
         if gui_status == "ERROR_SESSION":
             box_err = self.layout.box()
@@ -3087,7 +3087,7 @@ class VIEW3D_PT_tools_MBLAB(bpy.types.Panel):
 
 # Anime-Lab Secondary GUI
 class VIEW3D_PT_tools_MBCrea(bpy.types.Panel):
-    bl_label = "MB-Dev {0}.{1}.{2}".format(bl_info["version"][0], bl_info["version"][1], bl_info["version"][2])
+    bl_label = "Anime-Dev {0}.{1}.{2}".format(bl_info["version"][0], bl_info["version"][1], bl_info["version"][2])
     bl_idname = "OBJECT_PT_animelab02"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'

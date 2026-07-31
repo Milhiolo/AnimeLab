@@ -35,7 +35,7 @@ from . import utils
 
 logger = logging.getLogger(__name__)
 
-forbidden_directories = ["__pycache__", "data", "mb-lab_updater", "animations", "anthropometry",
+forbidden_directories = ["__pycache__", "data", "anime-lab_updater", "animations", "anthropometry",
     "bboxes", "expressions_comb", "expressions_morphs", "face_rig", "Hair_Data", "joints",
     "measures", "morphs", "Particle_Hair", "pgroups", "phenotypes", "poses", "presets",
     "textures", "transformations", "vertices", "vgroups", "hu_f_anthropometry",

@@ -6,7 +6,7 @@ All changes will be documented here
 
 ## Added
 
-- MB-Dev Character Development Framework introduced
+- Anime-Dev Character Development Framework introduced
 - Hair Engine now adds hair shaders to Cycles and EEVEE
 
 ## Changed
